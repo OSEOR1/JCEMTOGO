@@ -2,9 +2,11 @@ import json
 from django.contrib import messages
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.templatetags.static import static
 from django.urls import reverse
 from django.views.decorators.http import require_http_methods
 
+from .bonplan import get_bon_plan
 from .models import ContactMessage, JobApplication, JobOffer, Order
 
 
@@ -67,8 +69,38 @@ def careers_spontaneous(request):
     })
 
 
+# Local posters, shown while the Bon Plan API is not configured or does not answer.
+LOCAL_POSTERS = [
+    ('zencard_pub2.jpg', 'ZenCard – Offre Spéciale'),
+    ('zencard_pub3.jpg', 'ZenCard – Promotion Exclusive'),
+    ('zencard_pub5.jpg', 'ZenCard – Bon Plan #5'),
+    ('zencard_pub5b.jpg', 'ZenCard – Édition Spéciale'),
+    ('zencard_pub6.jpg', 'ZenCard – Bon Plan #6'),
+    ('zencard_pub6b.jpg', 'ZenCard – Offre Limitée'),
+    ('zencard_pub7.jpg', 'ZenCard – Bon Plan #7'),
+    ('zencard_product.jpg', 'ZenCard – Le Produit'),
+]
+LOCAL_CARDS = [{
+    'title': 'Formation Gratuite : Excel RH',
+    'text': 'Kapi Consult vous offre un accès gratuit à sa formation Excel RH.',
+    'badge': 'Bon Plan',
+    'url': '',
+}]
+
+
 def bon_plan(request):
-    return render(request, 'client/bon_plan.html')
+    content = get_bon_plan('fr') or {
+        'posters': [
+            {'title': title, 'image': static(f'client/images/{name}'), 'badge': 'ZenCard'}
+            for name, title in LOCAL_POSTERS
+        ],
+        'cards': LOCAL_CARDS,
+    }
+    return render(request, 'client/bon_plan.html', {
+        'posters': content['posters'],
+        'cards': content['cards'],
+        'offer_count': len(content['posters']) + len(content['cards']),
+    })
 
 
 def contact(request):
