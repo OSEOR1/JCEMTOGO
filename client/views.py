@@ -6,7 +6,7 @@ from django.templatetags.static import static
 from django.urls import reverse
 from django.views.decorators.http import require_http_methods
 
-from .bonplan import get_bon_plan
+from .bonplan import DEFAULT_PAGE, get_bon_plan
 from .models import ContactMessage, JobApplication, JobOffer, Order
 
 
@@ -96,10 +96,15 @@ def bon_plan(request):
         ],
         'cards': LOCAL_CARDS,
     }
+    # Layout set in the Bon Plan admin (texts: None = this site's own text).
+    page = content.get('page') or DEFAULT_PAGE
+    cards = content['cards'] if page['showCards'] else []
     return render(request, 'client/bon_plan.html', {
         'posters': content['posters'],
-        'cards': content['cards'],
-        'offer_count': len(content['posters']) + len(content['cards']),
+        'cards': cards,
+        'offer_count': len(content['posters']) + len(cards),
+        'page': page,
+        'texts': page['texts'],
     })
 
 

@@ -7,7 +7,7 @@
   <title>Bons Plans & ZenCard — JCEM GROUPE TOGO</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{% static 'client/css/style.css' %}?v=4" />
-  <link rel="stylesheet" href="{% static 'client/css/bon_plan.css' %}?v=3" />
+  <link rel="stylesheet" href="{% static 'client/css/bon_plan.css' %}?v=4" />
 </head>
 <body>
 
@@ -17,16 +17,21 @@
 
 <section class="bp-hero">
   <div class="sec-in">
-    <div class="bp-hero-tag">JCEM Groupe Togo</div>
-    <h1 class="bp-hero-title">Bons Plans <em>&</em> ZenCard</h1>
-    <p class="bp-hero-text">Offres spéciales, promotions et avantages exclusifs sélectionnés pour vous.</p>
+    {# Texts and blocks follow the layout set in the Bon Plan admin; empty texts keep the site's own. #}
+    <div class="bp-hero-tag">{{ texts.heroEyebrow|default:"JCEM Groupe Togo" }}</div>
+    <h1 class="bp-hero-title">{% if texts.heroTitle %}{{ texts.heroTitle }}{% else %}Bons Plans <em>&</em> ZenCard{% endif %}</h1>
+    <p class="bp-hero-text">{{ texts.heroText|default:"Offres spéciales, promotions et avantages exclusifs sélectionnés pour vous." }}</p>
     <div class="bp-hero-row">
-      <button class="btn btn-primary" type="button" onclick="openZencard()">💳 Recharger ma ZenCard</button>
+      {% if page.showZencardButton %}
+      <button class="btn btn-primary" type="button" onclick="openZencard()">💳 {{ texts.buttonLabel|default:"Recharger ma ZenCard" }}</button>
+      {% endif %}
+      {% if page.showCounter %}
       <div class="bp-stats">
         <div><b>{{ offer_count }}</b><span>Offres actives</span></div>
         <i aria-hidden="true"></i>
         <div><b class="bp-stats-accent">ZenCard</b><span>Votre carte avantages</span></div>
       </div>
+      {% endif %}
     </div>
   </div>
 </section>
@@ -37,13 +42,13 @@
   <div class="sec-in">
 
     <div class="section-center-text reveal">
-      <div class="sec-eye">Offres & Promotions</div>
-      <h2 class="sec-title">Nos bons plans du moment</h2>
+      <div class="sec-eye">{{ texts.sectionEyebrow|default:"Offres & Promotions" }}</div>
+      <h2 class="sec-title">{{ texts.sectionTitle|default:"Nos bons plans du moment" }}</h2>
       <p class="sec-sub" style="margin-left:auto;margin-right:auto;">Sélection d'offres spéciales et d'avantages ZenCard réservés à nos clients.</p>
     </div>
 
     {# Posters and cards: from the group's Bon Plan API, else the local set (see views.bon_plan). #}
-    <div class="bp-grid reveal-stagger">
+    <div class="bp-grid reveal-stagger{% if page.columns == 3 %} bp-grid--3{% endif %}">
       {% for p in posters %}
       <button type="button" class="bp-card" data-index="{{ forloop.counter0 }}" data-image="{{ p.image }}" data-title="{{ p.title }}" onclick="openAffiche(Number(this.dataset.index))" aria-label="Agrandir : {{ p.title }}">
         <span class="bp-media">

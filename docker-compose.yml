@@ -28,10 +28,8 @@ services:
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-django-insecure-docker-dev-key}
       DJANGO_DEBUG: ${DJANGO_DEBUG:-True}
       DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}
-      # Bon Plan API (central Bons Plans & ZenCard content); empty = local content only.
-      BONPLAN_API_URL: ${BONPLAN_API_URL:-}
-      BONPLAN_KEY: ${BONPLAN_KEY:-}
-      BONPLAN_SITE: ${BONPLAN_SITE:-jcem}
+      # Bon Plan API: the connection link from the Bon Plan admin; empty = local content only.
+      BONPLAN_URL: ${BONPLAN_URL:-}
       POSTGRES_DB: ${POSTGRES_DB:-jcemtogo}
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
