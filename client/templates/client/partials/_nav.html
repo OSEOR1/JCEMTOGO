@@ -4,7 +4,10 @@
     <a class="nav-logo nav-logo-link" href="{% url 'client:home' %}">
       <img class="nav-logo-img" src="{% static 'client/images/logo.png' %}" alt="Logo JCEM GROUPE TOGO" />
     </a>
-    <div class="nav-links">
+    <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="nav-links">
       <a href="{% url 'client:home' %}" data-nav="home"{% if active == 'home' %} class="active"{% endif %}>Accueil</a>
       <a href="{% url 'client:about' %}"{% if active == 'about' %} class="active"{% endif %}>À propos</a>
       <a href="{% url 'client:home' %}#produits" data-nav="produits">Produits</a>

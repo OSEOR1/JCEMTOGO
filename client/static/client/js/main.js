@@ -428,7 +428,23 @@ function switchTab(el, id) {
   }
 }
 
+// Menu mobile : le bouton ouvre/ferme, un clic sur un lien referme.
+function initNavToggle() {
+  const nav = document.querySelector('.nav');
+  const btn = nav && nav.querySelector('.nav-toggle');
+  if (!btn) return;
+  const setOpen = open => {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  };
+  btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+  nav.querySelectorAll('.nav-links a, .nav-actions a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  initNavToggle();
   calcVol();
   updDetTotal();
   renderCart();
